@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#3d7068">
+<title>固定費・サブスク管理</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div class="container">
+  <header class="app-header">
+    <h1>固定費・サブスク管理</h1>
+  </header>
+
+  <section class="summary-card">
+    <div class="summary-main">
+      <div class="summary-item">
+        <p class="summary-label">月あたりの合計</p>
+        <p class="summary-value" id="totalMonthly">0円</p>
+      </div>
+      <div class="summary-item">
+        <p class="summary-label">年あたりの合計</p>
+        <p class="summary-value summary-value-sub" id="totalYearly">0円</p>
+      </div>
+    </div>
+    <p class="summary-count" id="itemCount">登録件数: 0件</p>
+  </section>
+
+  <section class="form-card">
+    <h2>項目を追加</h2>
+    <form id="itemForm" novalidate>
+      <div class="form-row">
+        <label for="serviceName">サービス名</label>
+        <input type="text" id="serviceName" name="serviceName" placeholder="例: Netflix" maxlength="40">
+      </div>
+
+      <div class="form-row">
+        <label for="price">金額(円)</label>
+        <input type="number" id="price" name="price" inputmode="numeric" placeholder="例: 1480" min="0" step="1">
+      </div>
+
+      <div class="form-row form-row-inline">
+        <div class="form-col">
+          <label for="cycle">支払い周期</label>
+          <select id="cycle" name="cycle">
+            <option value="monthly">月払い</option>
+            <option value="yearly">年払い</option>
+          </select>
+        </div>
+        <div class="form-col">
+          <label for="category">カテゴリ</label>
+          <select id="category" name="category">
+            <option value="video">動画配信</option>
+            <option value="music">音楽</option>
+            <option value="software">ソフトウェア</option>
+            <option value="telecom">通信</option>
+            <option value="insurance">保険</option>
+            <option value="other">その他</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="form-error" id="formError" hidden></p>
+
+      <button type="submit" class="btn btn-primary">追加する</button>
+    </form>
+  </section>
+
+  <section class="breakdown-card" id="breakdownCard" hidden>
+    <h2>カテゴリ別の内訳</h2>
+    <ul class="breakdown-list" id="breakdownList"></ul>
+  </section>
+
+  <section class="list-card">
+    <div class="list-header">
+      <h2>登録済みの項目</h2>
+      <button type="button" class="btn btn-danger btn-small" id="clearAllBtn">すべて削除</button>
+    </div>
+    <ul class="item-list" id="itemList"></ul>
+    <p class="empty-state" id="emptyState" hidden>
+      まだ何も登録されていません。<br>
+      上のフォームからサービス名・金額・支払い周期・カテゴリを入力して「追加する」を押すと、ここに一覧が表示されます。<br>
+      月払いと年払いが混在していても、自動で月あたりの金額に換算して合計を計算します。
+    </p>
+  </section>
+</div>
+
+<script src="script.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker
+        .register("service-worker.js")
+        .catch((err) => {
+          console.warn("Service worker registration failed:", err);
+        });
+    });
+  }
+</script>
+</body>
+</html>
